@@ -35,37 +35,19 @@ All results use the COCO evaluation protocol with `maxDets = 100`. `AP_s` denote
   <img src="检测性能对比_紧凑版.png" alt="TT100K detection-performance comparison" width="82%">
 </p>
 
-## Experimental Setting
+## Public tools
 
-| Item | Setting |
-| :-- | :-- |
-| Framework | PyTorch 2.0.1 |
-| Acceleration | CUDA 11.8, cuDNN, automatic mixed precision |
-| Hardware | One NVIDIA GeForce RTX 4070 Super GPU (12 GB) |
-| Input resolution | 640 × 640 |
-| Training schedule | 200 epochs; 3-epoch linear warm-up; linear learning-rate decay |
-| Optimizer settings | Initial learning rate 1e-2; final learning-rate factor 1e-2; momentum 0.9; weight decay 5e-4 |
-| Evaluation | COCO AP/AR; `maxDets = 100` |
+This release includes general-purpose training, benchmarking, visualization and COCO evaluation utilities. Supply your own model, class names, data paths and experiment settings when running them. The DS²Net implementation and experiment files are currently withheld.
 
-### Dataset Protocols
+Install the bundled framework with `python -m pip install -e .`. The COCO evaluator also requires `pycocotools`.
 
-- **CCTSDB2021:** 17,856 images in total, using 16,356 images for training and 1,500 images for independent testing.
-- **TT100K:** 45 classes with at least 100 instances are retained. The resulting 9,738 images are split into 7,790 training images and 1,948 validation images. This is the paper's custom split; comparisons should use the same split and evaluation protocol.
-
-## Repository Status
-
-This version contains the paper materials, architecture diagram, and experimental visualizations. Training/evaluation code, configuration files, pretrained checkpoints, and an inference demo are **not included** in the current repository version.
-
-When code is released, this section should be updated with:
-
-```text
-├── configs/       # model and dataset configurations
-├── datasets/      # data preparation instructions
-├── models/        # DS2Net implementation
-├── tools/         # training, evaluation, and inference scripts
-├── weights/       # pretrained checkpoints or download links
-└── README.md
-```
+| Tool | Inputs |
+| --- | --- |
+| `train.py` | A training YAML supplied with `--config` that specifies a model and dataset |
+| `benchmark_fps.py` | One or more model files supplied with `--model` |
+| `visualization.py` | Checkpoints and an image directory supplied with `--weights` and `--images` |
+| `tools-TT100k/` and `tools-CCTSDB2021/` | YOLO labels and ordered class names for conversion, or COCO ground truth and predictions for evaluation |
+| `audit/` | Checkpoint metadata inspection and tensor comparison |
 
 ## Citation
 
@@ -81,7 +63,7 @@ The paper has been accepted. Please replace this section with the official journ
 
 ## License
 
-No license file is currently included. Please contact the authors before reusing code, figures, or other project materials.
+The bundled Ultralytics framework includes its AGPL-3.0 license in [LICENSE](LICENSE). Please contact the authors about reuse of the paper figures and other project materials.
 
 ## Contact
 
